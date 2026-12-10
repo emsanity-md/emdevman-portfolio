@@ -152,6 +152,22 @@ const fontV5Display = Anton({
   preload: false,
 });
 
+/*
+  The site entity for search engines.
+
+  The Metadata API has no structured-data field, so this is rendered as a
+  native <script> in the root layout's <head> - which keeps it in the
+  prerendered HTML rather than adding it after hydration. `alternateName`
+  preserves the longer name the share cards used to carry.
+*/
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Emmanuel Bitancor",
+  alternateName: ["Emmanuel Bitancor Portfolio"],
+  url: "https://emmanuelbitancor.vercel.app/",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -178,7 +194,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Emmanuel Bitancor Portfolio",
+    siteName: "Emmanuel Bitancor",
     title: ogTitle,
     description: ogDescription,
     images: [ogImage],
@@ -247,6 +263,19 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable} ${geistSans.variable} ${geistMono.variable} ${geistPixel.variable} ${sourceSerif.variable} ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${fontV5Display.variable}`}
     >
+      {/*
+        A native <script>, not next/script: JSON-LD is structured data, not
+        executable code. The "<" escape stops a future value from closing the
+        tag early; today's payload contains none.
+      */}
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      </head>
       <body
         id="top"
         className="bg-background font-sans text-foreground antialiased"
