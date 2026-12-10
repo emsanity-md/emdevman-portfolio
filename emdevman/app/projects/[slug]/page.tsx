@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     openGraph: {
       type: "article",
       url,
-      siteName: "Emmanuel Bitancor Portfolio",
+      siteName: "Emmanuel Bitancor",
       title: `${project.title} | Emmanuel Bitancor`,
       description: project.description,
       images: [ogImage],
